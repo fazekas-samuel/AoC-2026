@@ -1,5 +1,5 @@
 const std = @import("std");
-const fetch = @import("fetch");
+const fetch = @import("fetch.zig");
 
 pub fn main(init: std.process.Init) !void {
     const Ctx = struct {
@@ -15,6 +15,7 @@ pub fn main(init: std.process.Init) !void {
     const output = &file_writer.interface;
 
     const input = try fetch.fetchInput(init, 2026, 1);
+    defer init.gpa.free(input);
 
     var nums = std.AutoArrayHashMapUnmanaged(u32, u32).empty;
     defer nums.deinit(init.gpa);
