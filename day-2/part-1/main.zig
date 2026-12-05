@@ -19,7 +19,7 @@ pub fn main(init: std.process.Init) !void {
     for (input) |destination| {
         const dest_index = try getindex(destination);
         const pos_index = try getindex(position);
-        const dist: u8 = if (pos_index < dest_index) dest_index - pos_index else len - pos_index + dest_index;
+        const dist: u8 = getDist(pos_index, dest_index, len);
 
         dist_t += dist;
         position = destination;
@@ -44,4 +44,8 @@ fn getindex(character: u8) !u8 {
             return destinationError.noSuchDestination;
         },
     };
+}
+
+fn getDist(p: u8, d: u8, len: usize) u8 {
+    return if (p < d) d - p else len - p + d;
 }
